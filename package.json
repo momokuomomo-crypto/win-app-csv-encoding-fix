@@ -1,0 +1,13 @@
+{
+  "name": "win-app-csv-encoding-fix",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "prepare-web": "node scripts/prepare-web.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.4"
+  },
+  "description": "文字化けしたCSVの文字コードを判定して変換するWindowsアプリ"
+}

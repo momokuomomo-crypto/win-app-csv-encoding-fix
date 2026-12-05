@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Microsoft Store 提出用 MSIX の雛形（win-app-qr-batch と同じ方式）。
+  Identity の Name と Publisher は Partner Center の「製品ID」ページの値。
+  対応する製品: Microsoft Store ID 9PH6K442VZW7 / Package ID mokuo.CSV
+
+  パッケージ化: powershell -ExecutionPolicy Bypass -File packaging\pack-msix.ps1
+  ストア提出用は署名しない（ストアが署名する）。ローカル検証は -SelfSign を付ける。
+  Version は再パッケージのたびに上げる。
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities">
+
+  <Identity
+    Name="mokuo.CSV"
+    Publisher="CN=324284C2-30A1-4B26-92B6-C3C87E0E1096"
+    Version="0.1.0.0"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>CSV文字化け修復（文字コード変換）</DisplayName>
+    <PublisherDisplayName>mokuo</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.22621.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="ja-JP" />
+  </Resources>
+
+  <Applications>
+    <Application Id="CsvEncodingFix" Executable="win-app-csv-encoding-fix.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="CSV文字化け修復（文字コード変換）"
+        Description="文字化けしたCSVの文字コードを自動判定して、読み直せる形に変換します。ファイル内容を外部送信せず、PC内だけで処理します。"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png" />
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>
